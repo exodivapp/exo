@@ -1,0 +1,295 @@
+here<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Xerion - Solo Leveling Gate</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Almarai:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Almarai', sans-serif;
+      background: #0a0814 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%230d0a1a" width="100" height="100"/><path d="M0 50 L100 50 M50 0 L50 100" stroke="%23141025" stroke-width="0.5"/></svg>') repeat;
+      color: #cbbdff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 20px 15px 60px;
+      position: relative;
+    }
+
+    /* --- توهج خلفي خفيف --- */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(157, 78, 221, 0.1), transparent 40%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      z-index: 2;
+      position: relative;
+    }
+
+    /* --- البطاقة العامة --- */
+    .card {
+      background: linear-gradient(150deg, #110c20, #0f0b18);
+      border-radius: 20px;
+      padding: 28px 24px;
+      margin: 20px 0;
+      box-shadow: 
+        0 15px 40px rgba(0, 0, 0, 0.6),
+        inset 0 0 15px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(157, 78, 221, 0.3);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #9d4edd, #b86eff, #9d4edd);
+      animation: glowRun 3s infinite linear;
+    }
+
+    @keyframes glowRun {
+      0% { background-position: -200%; }
+      100% { background-position: 200%; }
+    }
+
+    /* --- صورة التطبيق --- */
+    .app-image {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 25px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid transparent;
+      position: relative;
+    }
+    .app-image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      padding: 3px;
+      background: linear-gradient(45deg, #9d4edd, #b86eff, #9d4edd);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: destination-out;
+      mask-composite: exclude;
+    }
+    .app-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 19px;
+      box-shadow: 0 10px 30px rgba(157, 78, 221, 0.4);
+    }
+
+    /* --- اسم التطبيق --- */
+    .app-name {
+      font-size: 42px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+      font-family: 'Orbitron', sans-serif;
+      color: #e0d5ff;
+      text-shadow: 0 0 10px rgba(157, 78, 221, 0.7);
+    }
+    .app-name span {
+      color: #b86eff;
+      text-shadow: 0 0 12px rgba(184, 110, 255, 0.8);
+    }
+
+    /* --- العد التنازلي --- */
+    .countdown-container {
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #dcbaff;
+      line-height: 2;
+      margin: 10px 0;
+    }
+    .countdown-container b {
+      color: #ffd700;
+      font-family: 'Orbitron', monospace;
+      text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+    }
+
+    /* --- الوصف --- */
+    .description {
+      line-height: 2.1;
+      font-size: 18px;
+      color: #cbbdff;
+      text-align: right;
+      direction: rtl;
+    }
+    .highlight {
+      color: #b86eff;
+      font-weight: 700;
+    }
+    .emoji {
+      margin-left: 8px;
+    }
+
+    /* --- عنصر التفاعل --- */
+    .energy-gate {
+      text-align: center;
+      margin: 25px auto;
+      padding: 18px 24px;
+      background: rgba(25, 15, 40, 0.6);
+      border: 1px solid rgba(157, 78, 221, 0.5);
+      border-radius: 18px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(157, 78, 221, 0.3);
+      transition: all 0.3s ease;
+    }
+    .energy-gate:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 30px rgba(157, 78, 221, 0.5);
+    }
+    .energy-gate h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #e0d5ff;
+      font-family: 'Orbitron', sans-serif;
+      margin: 0;
+    }
+    .energy-gate p {
+      font-size: 15px;
+      color: #aaa;
+      margin: 6px 0 0;
+    }
+
+    /* --- تحسين السكرول على الجوال --- */
+    @media (max-width: 768px) {
+      body {
+        overscroll-behavior-y: contain;
+        -webkit-overflow-scrolling: touch;
+      }
+      .card {
+        margin: 16px 0;
+        padding: 24px 20px;
+      }
+      .description {
+        font-size: 17px;
+        line-height: 2.0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- البطاقة 1: الشعار -->
+    <div class="card">
+      <div class="app-image">
+        <img src="app.png" alt="تطبيق Xerion">
+      </div>
+      <h1 class="app-name">X<span>erion</span></h1>
+    </div>
+
+    <!-- البطاقة 2: العد التنازلي -->
+    <div class="card">
+      <div class="countdown-container" id="countdown">
+        جاري التحميل...
+      </div>
+    </div>
+
+    <!-- البطاقة 3: الوصف -->
+    <div class="card">
+      <div class="description">
+        <p><span class="emoji">🚀</span> <strong>وصف تطبيق Xerion</strong></p>
+        <p>Xerion هو تطبيق تطوير ذات ثوري يحوّل حياتك اليومية إلى مغامرة شيقة مليئة بالتحديات والإنجازات!<br>
+        مع Xerion، مش هتتعامل مع المهام بشكل ممل تاني… حياتك هتبقى لعبة RPG كاملة، إنت فيها البطل! <span class="emoji">🎮🔥</span></p>
+
+        <p><strong><span class="emoji">✨</span> مميزات أسطورية داخل التطبيق:</strong></p>
+        <p><span class="emoji">🗡️</span> <strong class="highlight">المهام اليومية</strong>: كل عادة أو هدف شخصي بيتحوّل لمهمة تخلصها وتاخد نقاط خبرة.</p>
+        <p><span class="emoji">🏰</span> <strong class="highlight">الدانجون (Dungeons)</strong>: تحديات خاصة لزيادة مستواك وإثبات قوتك.</p>
+        <p><span class="emoji">🏆</span> <strong class="highlight">الإنجازات (Achievements)</strong>: اكسر حدودك وخد مكافآت على كل نجاح.</p>
+        <p><span class="emoji">🎯</span> <strong class="highlight">المهارات (Skills)</strong>: طوّر نفسك في جوانب مختلفة من حياتك (تعليم، لياقة، عمل...).</p>
+        <p><span class="emoji">📈</span> <strong class="highlight">المستويات والرتب</strong>: كل ما تتقدم، مستواك يزيد، ورتبتك تعلى زي أبطال الألعاب.</p>
+        <p><span class="emoji">⚡</span> <strong class="highlight">نظام المكافآت</strong>: حافز يخليك تكمل أهدافك وتحس بمتعة الإنجاز.</p>
+
+        <p><strong><span class="emoji">🌟</span> لماذا Xerion مختلف؟</strong><br>
+        لأننا مؤمنين إن تطوير الذات مش لازم يكون ممل أو روتيني… مع Xerion حياتك كلها هتبقى رحلة ملحمية، كل يوم فيها بيقرّبك من نسخة أقوى من نفسك.</p>
+
+        <p><strong>ابدأ رحلتك اليوم، وخلي حياتك لعبتك المفضلة!</strong></p>
+      </div>
+    </div>
+
+    <!-- البطاقة 4: البوابة -->
+    <div class="card">
+      <div class="energy-gate">
+        <h3>افتح البوابة</h3>
+        <p>ادخل عالم القوة الآن ⚡</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JavaScript للعد التنازلي -->
+  <script>
+    function startCountdown() {
+      const now = new Date();
+      let targetDate = new Date(now);
+      targetDate.setMonth(targetDate.getMonth() + 5);
+
+      function update() {
+        const now = new Date();
+        let diffMs = targetDate - now;
+
+        if (diffMs <= 0) {
+          document.getElementById("countdown").textContent = "🎉 الوقت قد حان!";
+          return;
+        }
+
+        const oneDay = 24 * 60 * 60 * 1000;
+        const oneHour = 60 * 60 * 1000;
+        const oneMinute = 60 * 1000;
+
+        const months = 5;
+        const days = Math.floor(diffMs / oneDay);
+        diffMs -= days * oneDay;
+
+        const hours = Math.floor(diffMs / oneHour);
+        diffMs -= hours * oneHour;
+
+        const minutes = Math.floor(diffMs / oneMinute);
+        diffMs -= minutes * oneMinute;
+
+        const seconds = Math.floor(diffMs / 1000);
+
+        document.getElementById("countdown").innerHTML = `
+          <b>${months}</b> شهر، 
+          <b>${days}</b> يوم، 
+          <b>${String(hours).padStart(2, '0')}</b> ساعة، 
+          <b>${String(minutes).padStart(2, '0')}</b> دقيقة، 
+          <b>${String(seconds).padStart(2, '0')}</b> ثانية
+        `;
+      }
+
+      update();
+      setInterval(update, 1000);
+    }
+
+    document.addEventListener("DOMContentLoaded", startCountdown);
+  </script>
+
+</body>
+</html>
